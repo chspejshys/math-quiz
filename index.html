@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2학기 2차고사 수학시험, 어땠나요?</title>
+<meta name="claude:search" content="중학교 2학년이 2학기 2차고사(기말고사) 수학시험 준비 과정과 수학 공부 방법(개념 이해, 서술형 풀이, 오답 정리, 계산 실수)을 돌아보는 OX 자기점검 퀴즈입니다. 학생은 10개 문항에 O 또는 X를 표시하고 생각을 적은 뒤, 영역별 결과와 맞춤 조언을 보고 겨울방학 공부 계획표를 작성합니다. 남색 OMR 답안지처럼 생긴 학습 성찰지, 시험 회고 활동지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 담임 선생님의 다정하지만 또렷한 학급 활동지, 정답 없는 자기점검
+   IDEA: 시험 때 쓰던 OMR 답안지 — 남색 괘선, 칸을 채우는 마킹
+   PICTURE: 상단 OMR 마킹 띠(10칸)가 답할수록 채워지고, 문항 카드가 그 답안지 자체
+   COLOUR and TYPE: 흰 종이 + 먹색, 남색 #1e2f6e 주조, 겨울 하늘색 #1c7ed6 보조; Do Hyeon 제목 + Noto Sans KR 본문
+   LAYOUT: 한 열 답안지(최대 760px), 영역 머리띠, 결과 카드, 방학 계획표, 하단 복사·초기화 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161b);--paper:light-dark(#f5f7fd,#1b1f2c);--ink:light-dark(#1b1d22,#eef0f4);--sub:light-dark(#5b606b,#a9aebb);--red:light-dark(#1e2f6e,#9fb3ff);--redl:light-dark(#dde3f5,#28325a);--blue:light-dark(#1c7ed6,#74b8ff);--bluel:light-dark(#dbeeff,#1d3550);--line:light-dark(#b8c3e6,#3a4675)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1,h2,.big{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:28px}
+.lead{color:var(--sub);margin:10px 0 0}
+.sheet{margin-top:22px;border:2px solid var(--red);border-radius:14px;background:var(--paper);overflow:hidden}
+.sheet-h{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--red);color:var(--bg)}
+.sheet-h b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px}
+.omr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;padding:16px 18px}
+.cell{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--red);text-decoration:none}
+.cell .bub{width:100%;max-width:40px;aspect-ratio:1;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--red);transition:background .2s,color .2s}
+.cell.on .bub{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.meter{height:8px;margin:0 18px 16px;border-radius:9px;background:var(--redl);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.note{font-size:14px;color:var(--sub);padding:0 18px 16px;margin:0}
+.part{margin-top:40px}
+.part-h{display:flex;gap:12px;align-items:baseline;border-bottom:2px solid var(--line);padding-bottom:8px}
+.part-h span{color:var(--red);font-weight:700;font-size:14px;white-space:nowrap}
+.q{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);scroll-margin-top:20px}
+.q.done{border-color:var(--red)}
+.qn{font-family:"Do Hyeon",sans-serif;color:var(--red);font-size:20px}
+.qt{font-size:18px;font-weight:700;margin:2px 0 14px;line-height:1.45}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ox button{min-height:56px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 26px "Do Hyeon",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.ox button small{font:500 14px "Noto Sans KR",sans-serif;color:var(--sub)}
+.ox button:hover{border-color:var(--red)}
+.ox button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ox button[aria-pressed=true] small{color:var(--bg)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.think{margin-top:14px;font-size:15px;color:var(--sub)}
+.think b{color:var(--blue)}
+textarea,input[type=text]{width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:16px/1.5 "Noto Sans KR",sans-serif;resize:vertical}
+.result{margin-top:48px;border-radius:16px;background:var(--bluel);padding:22px}
+.result .empty{color:var(--sub);margin:8px 0 0}
+.bars{display:grid;gap:14px;margin-top:16px}
+.bar-h{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.bar-h em{font-style:normal;white-space:nowrap;color:var(--blue)}
+.track{height:12px;border-radius:9px;background:var(--bg);overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.tip{margin:6px 0 0;font-size:15px}
+.plan{margin-top:48px}
+.plan label{display:block;margin-top:16px;font-weight:700}
+.plan .hint{font-weight:400;color:var(--sub);font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:var(--bg);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--red)}
+.msg{align-self:center;color:var(--sub);font-size:14px}
+.teacher{margin-top:40px;border-top:2px dashed var(--line);padding-top:16px;font-size:15px;color:var(--sub)}
+.teacher summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px}
+.dlg.open{display:grid}
+.dlg div{background:var(--bg);border-radius:16px;padding:22px;max-width:380px}
+@media(max-width:600px){.omr{grid-template-columns:repeat(5,minmax(0,1fr))}.qt{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>2학기 2차고사 수학시험, 어땠나요?</h1>
+  <p class="lead">정답은 없어요. 내 모습에 맞으면 <b>O</b>, 아니면 <b>X</b>를 솔직하게 마킹하세요. 끝까지 하면 영역별 결과와 겨울방학 계획표가 나와요.</p>
+
+  <section class="sheet" aria-label="답안 진행 상황">
+    <div class="sheet-h"><b>돌아보기 답안지</b><span id="count">0 / 10 마킹</span></div>
+    <div class="omr" id="omr"></div>
+    <div class="meter"><i id="meter"></i></div>
+    <p class="note">번호를 누르면 그 문항으로 이동해요. 적은 내용은 이 기기의 브라우저에만 저장돼요.</p>
+  </section>
+
+  <div id="quiz"></div>
+
+  <section class="result" id="result" aria-live="polite">
+    <h2>나의 돌아보기 결과</h2>
+    <div id="resBody"></div>
+  </section>
+
+  <section class="plan">
+    <h2>나의 겨울방학 공부 다짐</h2>
+    <p class="lead">위의 결과를 보면서 한 줄씩 적어 보세요.</p>
+    <div id="planForm"></div>
+    <div class="actions">
+      <button class="btn" id="copy" type="button">내 답 전체 복사하기</button>
+      <button class="btn ghost" id="reset" type="button">처음부터 다시</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+  </section>
+
+  <details class="teacher">
+    <summary>선생님용 활용 팁</summary>
+    <ul>
+      <li><b>계획 영역(1–3번)</b>에 X가 많은 학생에게는 단원별 계획 세우기와 교과서·익힘책 완주를 안내해 주세요.</li>
+      <li><b>공부 방법 영역(4–6번)</b>에 X가 많은 학생에게는 개념 설명하기, 풀이 과정 쓰기, 오답 다시 풀기를 추천해 주세요.</li>
+      <li><b>7번</b>(계산 실수)은 다른 문항과 달리 O가 보완이 필요하다는 뜻이에요. 결과 화면에서도 반대로 계산돼요.</li>
+      <li>학생들이 ‘내 답 전체 복사하기’로 복사한 내용을 과제 게시판에 붙여 넣으면 제출물로 받을 수 있어요.</li>
+      <li>활동이 끝나면 짝이나 모둠끼리 다짐을 나누게 하면 서로의 공부법을 배울 수 있어요.</li>
+    </ul>
+  </details>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div>
+    <h2 id="dlgT" style="font-size:24px">처음부터 다시 할까요?</h2>
+    <p>마킹한 답과 적은 내용이 모두 지워져요.</p>
+    <div class="actions"><button class="btn" id="yes" type="button">모두 지우기</button><button class="btn ghost" id="no" type="button">취소</button></div>
+  </div>
+</div>
+
+<script>
+{
+const PARTS=[
+  {name:'시험 준비 계획',tag:'Part 1'},
+  {name:'공부 방법',tag:'Part 2'},
+  {name:'시험 당일과 결과',tag:'Part 3'},
+  {name:'겨울방학 준비',tag:'Part 4'}
+];
+const Q=[
+  {p:0,t:'시험 2주 전부터 수학 공부 계획을 세우고 공부를 시작했다.',h:'X라면 실제로 언제 수학 공부를 시작했나요? 다음엔 언제 시작하고 싶나요?'},
+  {p:0,t:'시험 범위의 모든 단원을 빠짐없이 공부했다.',h:'시간이 부족해서 대충 넘어간 단원이 있었다면 어디였나요?'},
+  {p:0,t:'교과서와 익힘책 문제를 처음부터 끝까지 다 풀어 보았다.',h:'수업 시간에 푼 문제와 비슷한 문제가 시험에 나왔나요?'},
+  {p:1,t:'공식이나 성질을 외우기만 하지 않고, 왜 그렇게 되는지 설명할 수 있다.',h:'친구에게 설명해 줄 수 있는 개념과 아직 설명하기 어려운 개념은 무엇인가요?'},
+  {p:1,t:'서술형 문제에 대비해 풀이 과정을 처음부터 끝까지 써 보는 연습을 했다.',h:'서술형에서 답은 맞았는데 점수가 깎인 적이 있나요? 이유는 무엇이었나요?'},
+  {p:1,t:'틀린 문제는 해설을 보지 않고 혼자 다시 풀어 보았다.',h:'해설을 보고 “아, 알겠다” 했던 문제를 다음 날 다시 풀 수 있었나요?'},
+  {p:1,t:'시험에서 계산 실수나 문제를 잘못 읽어서 틀린 문제가 있었다.',h:'O라면 실수를 줄이기 위해 검산하기, 조건에 밑줄 긋기 중 무엇을 해 볼까요?',rev:true},
+  {p:2,t:'시험 시간 안에 모든 문제를 풀고 검토할 시간까지 남았다.',h:'시간이 부족했다면 어떤 문제에서 오래 걸렸나요? 모르는 문제는 넘어갔나요?'},
+  {p:2,t:'수학 점수가 내가 노력한 만큼 나왔다고 생각한다.',h:'가장 자신 있던 단원과 가장 어려웠던 단원은 무엇인가요?'},
+  {p:3,t:'겨울방학에 복습할 2학년 수학 단원과 3학년 예습 계획이 정해져 있다.',h:'3학년 수학을 시작하기 전에 꼭 다시 보고 싶은 단원을 한 가지만 골라 보세요.'}
+];
+const TIPS=[
+  ['수학 공부를 계획적으로 준비했어요. 방학에도 주간 계획표로 단원별 진도를 이어 가 보세요.','준비가 조금 부족했어요. 방학에는 하루 수학 분량을 ‘교과서 몇 쪽, 문제 몇 개’처럼 작게 정해 끝까지 지켜 봐요.','계획부터 시작해 봐요. 다음 시험 3주 전을 달력에 표시하고, 단원별로 교과서와 익힘책 풀 날짜를 적어 보세요.'],
+  ['개념을 이해하고 스스로 푸는 힘이 있어요. 조금 더 어려운 문제에 도전해 보세요.','개념 설명하기, 풀이 과정 끝까지 쓰기, 해설 없이 다시 풀기 중 부족한 것 하나를 골라 방학 동안 매일 해 보세요.','공부 방법을 바꿔 볼 때예요. 공식을 외우기 전에 왜 그런지 공책에 설명해 보고, 틀린 문제는 하루 뒤 해설 없이 다시 풀어 보세요. 실수가 잦다면 검산을 습관으로!'],
+  ['시간 배분과 결과 모두 좋았어요. 이 리듬을 기억해 두세요.','시간이나 결과 중 아쉬운 점이 있었어요. 문제집을 풀 때도 시간을 재고, 모르는 문제는 표시하고 넘어가는 연습을 해 봐요.','결과가 아쉬웠다면 틀린 문제를 단원별로 모아 보세요. 어느 단원이 약한지 보이면 그곳이 방학 공부의 출발점이에요.'],
+  ['방학 계획이 분명해요. 그 단원을 아래 계획표의 첫 줄에 적어 보세요.','','방학 전에 복습할 단원 한 가지를 먼저 정해 보세요. 2학년 내용이 3학년 수학의 바탕이 돼요.']
+];
+const PLAN=[
+  ['good','이번 시험에서 잘한 점 한 가지',''],
+  ['bad','이번 시험에서 아쉬운 점 한 가지',''],
+  ['keep','계속 유지할 수학 공부 습관','예: 수업 끝나고 그날 배운 예제 다시 풀기'],
+  ['try','새로 시도할 수학 공부 방법','예: 오답노트, 개념 설명하기, 시간 재고 풀기'],
+  ['goal','겨울방학 복습할 단원과 목표','예: 시험에서 가장 많이 틀린 단원의 교과서 문제 다시 풀기'],
+  ['hours','하루 수학 공부 시간 목표','예: 1시간']
+];
+const KEY='exam2-math-ox-v1';
+let S={a:{},n:{},plan:{}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S={a:o.a||{},n:o.n||{},plan:o.plan||{}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const $=id=>document.getElementById(id);
+$('omr').innerHTML=Q.map((q,i)=>`<a class="cell" id="c${i}" href="#q${i+1}" aria-label="${i+1}번 문항으로 이동"><span class="bub" id="b${i}">${i+1}</span><span>${i+1}번</span></a>`).join('');
+
+$('quiz').innerHTML=PARTS.map((p,pi)=>`<section class="part"><div class="part-h"><span>${p.tag}</span><h2>${p.name}</h2></div>`+
+  Q.map((q,i)=>q.p!==pi?'':`<article class="q" id="q${i+1}">
+    <div class="qn">Q${i+1}</div>
+    <p class="qt" id="t${i}">${q.t}</p>
+    <div class="ox" role="group" aria-labelledby="t${i}">
+      <button type="button" data-i="${i}" data-v="O" aria-pressed="false">O <small>그렇다</small></button>
+      <button type="button" data-i="${i}" data-v="X" aria-pressed="false">X <small>아니다</small></button>
+    </div>
+    <label class="think" for="n${i}"><b>생각해 보기</b> ${q.h}</label>
+    <textarea id="n${i}" rows="2" data-n="${i}" placeholder="떠오르는 대로 한두 줄 적어 보세요"></textarea>
+  </article>`).join('')+`</section>`).join('');
+
+$('planForm').innerHTML=PLAN.map(([k,l,ph])=>`<label for="p_${k}">${l}${ph?` <span class="hint">${ph}</span>`:''}</label><input type="text" id="p_${k}" data-p="${k}" maxlength="120">`).join('');
+
+const good=(i,v)=>Q[i].rev?v==='X':v==='O';
+
+function render(){
+  const done=Object.keys(S.a).length;
+  $('count').textContent=`${done} / 10 마킹`;
+  $('meter').style.width=done*10+'%';
+  Q.forEach((q,i)=>{
+    const v=S.a[i];
+    $('c'+i).classList.toggle('on',!!v);
+    $('b'+i).textContent=v||i+1;
+    $('q'+(i+1)).classList.toggle('done',!!v);
+    document.querySelectorAll(`.ox button[data-i="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  });
+  if(done<10){
+    $('resBody').innerHTML=`<p class="empty">아직 ${10-done}개 문항이 남았어요. 10개를 모두 마킹하면 영역별 결과와 조언이 나타나요.</p>`;
+    return;
+  }
+  const rows=PARTS.map((p,pi)=>{
+    const idx=Q.map((q,i)=>i).filter(i=>Q[i].p===pi);
+    const g=idx.filter(i=>good(i,S.a[i])).length,r=g/idx.length;
+    const tip=TIPS[pi][r===1?0:r>=.5?1:2]||TIPS[pi][2];
+    return `<div><div class="bar-h"><span>${p.name}</span><em>잘한 점 ${g} / ${idx.length}</em></div><div class="track"><i style="width:${Math.round(r*100)}%"></i></div><p class="tip">${tip}</p></div>`;
+  }).join('');
+  const total=Q.filter((q,i)=>good(i,S.a[i])).length;
+  $('resBody').innerHTML=`<p class="tip" style="margin-top:8px">10가지 중 <b>${total}가지</b>를 잘 해냈어요. 7번(계산 실수)은 X가 잘한 쪽으로 계산했어요.</p><div class="bars">${rows}</div>`;
+}
+
+Q.forEach((q,i)=>{$('n'+i).value=S.n[i]||''});
+PLAN.forEach(([k])=>{$('p_'+k).value=S.plan[k]||''});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ox button');
+  if(!b)return;
+  const i=+b.dataset.i;
+  S.a[i]=S.a[i]===b.dataset.v?undefined:b.dataset.v;
+  if(!S.a[i])delete S.a[i];
+  save();render();
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.n!==undefined){S.n[t.dataset.n]=t.value;save()}
+  if(t.dataset.p!==undefined){S.plan[t.dataset.p]=t.value;save()}
+});
+
+$('copy').addEventListener('click',async()=>{
+  const lines=['[2학기 2차고사 수학시험, 어땠나요?]',''];
+  Q.forEach((q,i)=>{lines.push(`Q${i+1}. ${q.t} → ${S.a[i]||'미응답'}`);if(S.n[i])lines.push(`   생각: ${S.n[i]}`)});
+  lines.push('','[나의 겨울방학 공부 다짐]');
+  PLAN.forEach(([k,l])=>lines.push(`- ${l}: ${S.plan[k]||''}`));
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='복사했어요. 원하는 곳에 붙여 넣으세요.'}
+  catch(err){$('msg').textContent='복사가 막혀 있어요. 화면을 직접 캡처해 주세요.'}
+});
+const dlg=$('dlg');
+$('reset').addEventListener('click',()=>{dlg.classList.add('open');$('no').focus()});
+$('no').addEventListener('click',()=>dlg.classList.remove('open'));
+$('yes').addEventListener('click',()=>{
+  S={a:{},n:{},plan:{}};save();
+  document.querySelectorAll('textarea,input[type=text]').forEach(x=>x.value='');
+  dlg.classList.remove('open');$('msg').textContent='모두 지웠어요.';render();scrollTo({top:0});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('open')});
+
+render();
+}
+</script>
+</body>
+</html>
